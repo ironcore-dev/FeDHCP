@@ -6,11 +6,11 @@ SPDX-PackageDownloadLocation = "https://github.com/ironcore-dev/FeDHCP"
 [[annotations]]
 path = [".github/**", ".gitignore", ".golangci.yml", "CODEOWNERS", "Dockerfile", "Makefile", "config/**", "example/**", "go.mod", "go.sum", "hack/**", "REUSE.toml"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "SAP SE or an SAP affiliate company and IronCore contributors"
+SPDX-FileCopyrightText = "Contributors to the IronCore project"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 path = ["docs/**", "CONTRIBUTING.md", "README.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "SAP SE or an SAP affiliate company and IronCore contributors"
+SPDX-FileCopyrightText = "Contributors to the IronCore project"
 SPDX-License-Identifier = "MIT"
