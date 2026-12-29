@@ -46,6 +46,8 @@ const (
 	linkLocalIPV6Prefix                      = "fe80::"
 	privateIPV4Address                       = "192.168.47.11"
 	inventoryConfigFile                      = "config.yaml"
+	testNamePrefix                           = "server-"
+	testFilterMAC                            = "aa:bb:cc:dd:ee:ff"
 )
 
 var (
@@ -120,7 +122,7 @@ func SetupTest() *corev1.Namespace {
 
 		configFile := inventoryConfigFile
 		data := api.MetalConfig{
-			NamePrefix: "server-",
+			NamePrefix: testNamePrefix,
 			Inventories: []api.Inventory{
 				{
 					Name:       machineWithIPAddressName,

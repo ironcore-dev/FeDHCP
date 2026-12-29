@@ -153,7 +153,7 @@ var _ = Describe("Endpoint", func() {
 		data := api.MetalConfig{
 			Filter: api.Filter{
 				MacPrefix: []string{
-					"aa:bb:cc:dd:ee:ff",
+					testFilterMAC,
 				},
 			},
 		}
@@ -169,18 +169,18 @@ var _ = Describe("Endpoint", func() {
 
 		i, err := loadConfig(file.Name())
 		Expect(err).NotTo(HaveOccurred())
-		Expect(i.Entries).To(HaveKey("aa:bb:cc:dd:ee:ff"))
-		pref := i.Entries["aa:bb:cc:dd:ee:ff"]
+		Expect(i.Entries).To(HaveKey(testFilterMAC))
+		pref := i.Entries[testFilterMAC]
 		Expect(pref).To(HavePrefix(defaultNamePrefix))
 	})
 
 	It("Should return an inventory list with custom name prefix for non-empty MAC address filter and set prefix", func() {
 		configFile := inventoryConfigFile
 		data := api.MetalConfig{
-			NamePrefix: "server-",
+			NamePrefix: testNamePrefix,
 			Filter: api.Filter{
 				MacPrefix: []string{
-					"aa:bb:cc:dd:ee:ff",
+					testFilterMAC,
 				},
 			},
 		}
@@ -196,24 +196,24 @@ var _ = Describe("Endpoint", func() {
 
 		i, err := loadConfig(file.Name())
 		Expect(err).NotTo(HaveOccurred())
-		Expect(i.Entries).To(HaveKey("aa:bb:cc:dd:ee:ff"))
-		pref := i.Entries["aa:bb:cc:dd:ee:ff"]
-		Expect(pref).To(HavePrefix("server-"))
+		Expect(i.Entries).To(HaveKey(testFilterMAC))
+		pref := i.Entries[testFilterMAC]
+		Expect(pref).To(HavePrefix(testNamePrefix))
 	})
 
 	It("Should return a valid inventory list for a non-empty inventory section, precedence over MAC filter", func() {
 		configFile := inventoryConfigFile
 		data := api.MetalConfig{
-			NamePrefix: "server-",
+			NamePrefix: testNamePrefix,
 			Inventories: []api.Inventory{
 				{
 					Name:       "compute-1",
-					MacAddress: "aa:bb:cc:dd:ee:ff",
+					MacAddress: testFilterMAC,
 				},
 			},
 			Filter: api.Filter{
 				MacPrefix: []string{
-					"aa:bb:cc:dd:ee:ff",
+					testFilterMAC,
 				},
 			},
 		}
@@ -229,7 +229,7 @@ var _ = Describe("Endpoint", func() {
 
 		i, err := loadConfig(file.Name())
 		Expect(err).NotTo(HaveOccurred())
-		Expect(i.Entries).To(HaveKeyWithValue("aa:bb:cc:dd:ee:ff", "compute-1"))
+		Expect(i.Entries).To(HaveKeyWithValue(testFilterMAC, "compute-1"))
 	})
 
 	It("Should create an endpoint for IPv6 DHCP request from a known machine with IP address", func(ctx SpecContext) {
